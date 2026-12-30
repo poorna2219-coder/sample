@@ -7,9 +7,86 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="app">
+  <!-- Futuristic Coastal Lighthouse Homepage -->
+  <section id="homepage" class="homepage">
+    <div class="scene">
+      <div class="sky-stars"></div>
+      <div class="aurora"></div>
+
+      <!-- Lighthouse & Glowing Fresnel Prism -->
+      <div class="lighthouse-wrap">
+        <div class="cliff"></div>
+        <div class="lighthouse">
+          <div class="lantern-room">
+            <div class="fresnel-prism"></div>
+            <div class="light-beam beam-main"></div>
+            <div class="light-beam beam-secondary"></div>
+          </div>
+          <div class="tower-cap"></div>
+          <div class="tower-body">
+            <div class="tower-window"></div>
+            <div class="tower-window"></div>
+          </div>
+          <div class="tower-base"></div>
+        </div>
+      </div>
+
+      <!-- Magical Ocean -->
+      <div class="ocean">
+        <div class="wave wave-1"></div>
+        <div class="wave wave-2"></div>
+        <div class="wave wave-3"></div>
+        <div class="ocean-shimmer"></div>
+      </div>
+
+      <!-- Animated Fog -->
+      <div class="fog fog-1"></div>
+      <div class="fog fog-2"></div>
+    </div>
+
+    <!-- Homepage UI -->
+    <div class="home-content">
+      <div class="title-block">
+        <span class="badge">G0677</span>
+        <h1 class="game-title">Fresnel Clepsydra</h1>
+        <p class="game-subtitle">Refract the beacon. Balance the tides of time.</p>
+      </div>
+
+      <nav class="menu-buttons">
+        <button id="menu-play" class="menu-btn primary" style="--i:0">
+          <span class="btn-glow"></span>
+          ▶ Play
+        </button>
+        <button id="menu-levels" class="menu-btn" style="--i:1">
+          ◈ Levels
+        </button>
+        <button id="menu-instructions" class="menu-btn" style="--i:2">
+          ✦ Instructions
+        </button>
+        <button id="menu-settings" class="menu-btn" style="--i:3">
+          ⚙ Settings
+        </button>
+        <button id="menu-about" class="menu-btn" style="--i:4">
+          ℹ About
+        </button>
+      </nav>
+    </div>
+
+    <!-- Homepage Modals -->
+    <div id="home-modal" class="modal hidden">
+      <div class="modal-card">
+        <button id="modal-close" class="modal-close" title="Close">✕</button>
+        <h2 id="modal-title">Title</h2>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game Stage -->
+  <div id="app" class="hidden">
     <header class="hud-top">
       <div class="brand">
+        <button id="btn-home" class="btn" title="Back to Homepage">⌂ Home</button>
         <span class="badge">G0677</span>
         <h1>Fresnel Clepsydra</h1>
       </div>

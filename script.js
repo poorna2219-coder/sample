@@ -14,6 +14,25 @@
   const overlayDescEl = document.getElementById("overlay-desc");
   const btnOverlayAction = document.getElementById("btn-overlay-action");
 
+  // Homepage & Modal Elements
+  const homepageEl = document.getElementById("homepage");
+  const appEl = document.getElementById("app");
+  const btnHome = document.getElementById("btn-home");
+  const menuPlay = document.getElementById("menu-play");
+  const menuLevels = document.getElementById("menu-levels");
+  const menuInstructions = document.getElementById("menu-instructions");
+  const menuSettings = document.getElementById("menu-settings");
+  const menuAbout = document.getElementById("menu-about");
+  const homeModal = document.getElementById("home-modal");
+  const modalClose = document.getElementById("modal-close");
+  const modalTitle = document.getElementById("modal-title");
+  const modalBody = document.getElementById("modal-body");
+
+  const settings = {
+    beamGlow: true,
+    animatedFog: true
+  };
+
   const GRID_COLS = 15;
   const GRID_ROWS = 9;
   const CELL = 56;
@@ -285,7 +304,7 @@
       ctx.strokeStyle = COLORS[beam.color] || COLORS.white;
       ctx.lineWidth = 3.5;
       ctx.shadowColor = COLORS[beam.color] || COLORS.white;
-      ctx.shadowBlur = 12;
+      ctx.shadowBlur = settings.beamGlow ? 12 : 0;
       ctx.beginPath();
       beam.points.forEach((pt, idx) => {
         const { px, py } = cellCenter(pt.x, pt.y);
@@ -478,6 +497,83 @@
   btnOverlayAction.addEventListener("click", () => {
     if (currentLevelIdx === LEVELS.length - 1) loadLevel(0);
     else loadLevel(currentLevelIdx + 1);
+  });
+
+  function showGame(levelIdx = currentLevelIdx) {
+    homepageEl.classList.add("hidden");
+    homeModal.classList.add("hidden");
+    appEl.classList.remove("hidden");
+    loadLevel(levelIdx);
+  }
+
+  function showHome() {
+    if (state) state.flowing = false;
+    appEl.classList.add("hidden");
+    homepageEl.classList.remove("hidden");
+  }
+
+  function openModal(title, html) {
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+    homeModal.classList.remove("hidden");
+  }
+
+  menuPlay.addEventListener("click", () => showGame(0));
+  btnHome.addEventListener("click", showHome);
+  modalClose.addEventListener("click", () => homeModal.classList.add("hidden"));
+  homeModal.addEventListener("click", (e) => {
+    if (e.target === homeModal) homeModal.classList.add("hidden");
+  });
+
+  menuLevels.addEventListener("click", () => {
+    const tiles = LEVELS.map(
+      (lvl, i) =>
+        `<button class="level-tile" data-lvl="${i}"><small>Level ${i + 1}</small><strong>${lvl.title}</strong></button>`
+    ).join("");
+    openModal("Select Chamber", `<div class="level-grid">${tiles}</div>`);
+    modalBody.querySelectorAll(".level-tile").forEach((btn) => {
+      btn.addEventListener("click", () => showGame(Number(btn.dataset.lvl)));
+    });
+  });
+
+  menuInstructions.addEventListener("click", () => {
+    openModal(
+      "Instructions",
+      `<p><strong>1. Align the Optics:</strong> Click mirrors on the grid to rotate them (<code>/</code> or <code>\\</code>).</p>
+       <p style="margin-top:8px;"><strong>2. Fresnel &amp; Prisms:</strong> Fresnel lenses split a beam straight and 90°; Prisms split white light into Amber and Cyan.</p>
+       <p style="margin-top:8px;"><strong>3. Balance the Clepsydra:</strong> Power every optical valve with its matching beam color, then press <strong>Start Flow</strong> to fill each basin to its amber target line.</p>`
+    );
+  });
+
+  menuSettings.addEventListener("click", () => {
+    openModal(
+      "Settings",
+      `<div class="setting-row">
+         <span>Optical Beam Glow</span>
+         <input type="checkbox" id="set-glow" ${settings.beamGlow ? "checked" : ""} />
+       </div>
+       <div class="setting-row">
+         <span>Animated Coastal Fog</span>
+         <input type="checkbox" id="set-fog" ${settings.animatedFog ? "checked" : ""} />
+       </div>`
+    );
+    document.getElementById("set-glow").addEventListener("change", (e) => {
+      settings.beamGlow = e.target.checked;
+    });
+    document.getElementById("set-fog").addEventListener("change", (e) => {
+      settings.animatedFog = e.target.checked;
+      document.querySelectorAll(".fog").forEach((el) => {
+        el.style.display = settings.animatedFog ? "block" : "none";
+      });
+    });
+  });
+
+  menuAbout.addEventListener("click", () => {
+    openModal(
+      "About G0677: Fresnel Clepsydra",
+      `<p><strong>G0677: Fresnel Clepsydra</strong> is a 2D optical-hydraulic puzzle adventure built with pure HTML5, CSS3, and JavaScript.</p>
+       <p style="margin-top:8px;">Guide the coastal beacon's refracted light through ancient brass chambers to awaken the water clocks of time.</p>`
+    );
   });
 
   loadLevel(0);

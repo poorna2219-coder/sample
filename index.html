@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0677: Fresnel Clepsydra</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="hud-top">
+      <div class="brand">
+        <span class="badge">G0677</span>
+        <h1>Fresnel Clepsydra</h1>
+      </div>
+      <div class="level-info">
+        <span id="level-label">Level 1 / 5</span>
+        <span id="level-title">First Refraction</span>
+      </div>
+      <div class="controls">
+        <button id="btn-flow" class="btn primary" title="Start or Pause Water Flow">▶ Start Flow</button>
+        <button id="btn-reset" class="btn" title="Reset Level">↺ Reset</button>
+        <button id="btn-prev" class="btn" title="Previous Level">◀</button>
+        <button id="btn-next" class="btn" title="Next Level">▶</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="game-canvas" width="900" height="560"></canvas>
+      <div id="overlay-msg" class="overlay hidden">
+        <div class="overlay-card">
+          <h2 id="overlay-title">Clepsydra Balanced</h2>
+          <p id="overlay-desc">The optical valves aligned and the basin reached equilibrium.</p>
+          <button id="btn-overlay-action" class="btn primary">Next Level</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="hud-bottom">
+      <div class="hint" id="level-hint">Click mirrors or Fresnel lenses to rotate them. Align the beam with the optical valve, then start the flow.</div>
+      <div class="legend">
+        <span><i class="dot amber"></i> Amber Beam</span>
+        <span><i class="dot cyan"></i> Cyan Beam</span>
+        <span><i class="dot water"></i> Clepsydra Fluid</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
